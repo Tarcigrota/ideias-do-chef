@@ -1,11 +1,31 @@
-<div align="center">
+# Ideias do Chef
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Seu assistente de IA na cozinha.
 
-  <h1>Built with AI Studio</h2>
+Projeto pessoal iniciado no [Google AI Studio](https://aistudio.google.com/apps).
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Situação atual
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+O código do aplicativo ainda não está neste repositório: ele continua no
+Google AI Studio. Por enquanto, este README é o único arquivo aqui.
 
-</div>
+Próximos passos:
+
+- [ ] Enviar o código do AI Studio para este repositório
+- [ ] Revisar e organizar o código
+- [ ] Revisar o design da interface
+- [ ] Completar este README com funcionalidades, tecnologias e instruções de uso
+
+## Chave de API
+
+Este repositório é público. Se o aplicativo usar uma chave de API, como a do
+Gemini:
+
+- guarde a chave em um arquivo `.env.local`, listado no `.gitignore`;
+- nunca escreva a chave no código nem a envie em um commit;
+- antes de publicar o aplicativo, confira se a chave não vai junto no código
+  que o navegador baixa. O caminho seguro é fazer as chamadas à IA por um
+  servidor.
+
+Se uma chave for enviada por engano, revogue-a e gere outra. Apagar o arquivo
+não basta, porque ela continua no histórico do Git.
