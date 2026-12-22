@@ -1,0 +1,6 @@
+{
+  "name": "Ideias do Chef",
+  "description": "Descubra infinitas possibilidades culinárias a partir dos ingredientes que você já tem na sua cozinha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
