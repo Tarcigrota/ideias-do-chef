@@ -1,126 +1,138 @@
 # Ideias do Chef
 
-Você diz o que tem na cozinha. O Chef mostra o que dá para fazer.
+Tem frango, meia cebola e o arroz de ontem na geladeira. E agora?
 
-O aplicativo recebe uma lista de ingredientes, usa IA para sugerir 16 receitas
-e transforma as escolhidas em cardápio da semana e lista de compras. É um
-projeto pessoal, iniciado no Google AI Studio.
+Você diz o que tem em casa e o Chef sugere 16 receitas. As que você escolher
+viram o cardápio da semana, e a lista de compras sai pronta, só com o que falta.
 
-![Tela inicial com os ingredientes guardados em uma geladeira ilustrada](docs/tela-inicial.png)
+![Tela inicial: os ingredientes aparecem como etiquetas nas prateleiras de uma geladeira](docs/tela-inicial.png)
 
-## O que ele faz
+## Como funciona
 
-- **Ideias:** sugere receitas em quatro estilos (Práticas, Fáceis, Diferentonas
-  e Elaboradas) e avisa o que falta comprar para cada uma.
-- **Favoritos:** guarda as receitas de que você gostou.
-- **Cardápio:** organiza uma receita por dia da semana. Dá para trocar os dias
-  e variar a ordem dos pratos.
-- **Compras:** soma os ingredientes do cardápio, separa o que você já tem e o
-  que vale conferir na despensa, e aceita itens avulsos. A lista pode ser
-  copiada para o WhatsApp.
-- **Conta:** entrada com e-mail e senha ou com Google. Os dados acompanham a
-  pessoa em qualquer aparelho.
+1. **Guarde na geladeira o que você tem.** Digite os ingredientes ou toque nas
+   sugestões.
+2. **Escolha entre as ideias.** Elas vêm em quatro estilos: Práticas, Fáceis,
+   Diferentonas e Elaboradas. Cada receita mostra o que falta comprar.
+3. **Monte a semana.** Coloque uma receita por dia e troque os dias quando
+   quiser.
+4. **Vá às compras.** O aplicativo soma as quantidades, separa o que você já
+   tem e lembra o que conferir na despensa. A lista pode ser copiada para o
+   WhatsApp.
 
-## Tecnologias
+![Cardápio da semana com quatro receitas e o resumo do que falta comprar](docs/cardapio.png)
 
-| Parte | O que usa |
-| --- | --- |
-| Tela | React, TypeScript, Vite e Tailwind CSS |
-| Servidor | Node.js e Express |
-| Receitas | Google Gemini |
-| Login e dados | Supabase |
+Favoritos, cardápio e lista ficam na sua conta. É só entrar com e-mail ou Google
+para encontrá-los em outro aparelho.
 
-## Como rodar no computador
+> As receitas são criadas por inteligência artificial e podem ter erros. Confira
+> alergias, quantidades e tempo de cozimento antes de preparar.
 
-Você precisa do [Node.js](https://nodejs.org) 22.18 ou mais novo, do
-[Bun](https://bun.sh) para instalar as dependências, de uma conta no
-[Supabase](https://supabase.com) e de uma
-[chave do Gemini](https://aistudio.google.com/apikey).
+## Rodar no seu computador
 
-1. Instale as dependências:
+### O que você precisa
 
-   ```bash
-   bun install
-   ```
+- [Node.js](https://nodejs.org) 22.18 ou mais novo
+- [Bun](https://bun.sh), para instalar as dependências
+- Um projeto no [Supabase](https://supabase.com), para o login e os dados
+- Uma [chave do Gemini](https://aistudio.google.com/apikey), para as receitas
 
-2. Crie o seu arquivo de configuração:
+### 1. Instale e crie o arquivo de configuração
 
-   ```bash
-   cp .env.example .env
-   ```
-
-3. Preencha o `.env`:
-
-   | Variável | Onde encontrar |
-   | --- | --- |
-   | `GEMINI_API_KEY` | Google AI Studio, em API keys |
-   | `VITE_SUPABASE_URL` | Supabase, nas configurações de API do projeto |
-   | `VITE_SUPABASE_ANON_KEY` | No mesmo lugar. Use a chave pública (anon ou publishable), nunca a `service_role` |
-
-4. No SQL Editor do Supabase, execute o conteúdo de
-   [`supabase/schema.sql`](supabase/schema.sql). Ele cria as tabelas e as regras
-   que impedem uma pessoa de ver os dados de outra.
-
-5. Ainda no Supabase, em Authentication, inclua `http://localhost:3000` nos
-   endereços permitidos. O link de recuperação de senha e o login com Google
-   dependem disso. Para usar o Google, ative também esse provedor.
-
-6. Inicie o aplicativo e abra <http://localhost:3000>:
-
-   ```bash
-   npm run dev
-   ```
-
-## Comandos
-
-| Comando | Para que serve |
-| --- | --- |
-| `npm run dev` | Roda o aplicativo durante o desenvolvimento |
-| `npm run build` | Gera a versão final da tela, na pasta `dist` |
-| `NODE_ENV=production npm start` | Roda a versão final, depois do `build` |
-| `npm run lint` | Confere os tipos do código |
-| `npm test` | Testa a soma de quantidades, a lista de compras e a ordem da semana |
-
-As variáveis `VITE_` entram na tela durante o `build`. Se mudar uma delas, gere
-a versão final de novo.
-
-## Organização do código
-
-```text
-server.ts            servidor: entrega a tela e recebe os pedidos de receita
-server/
-  access.ts          exige login e limita os pedidos por hora
-  generateRecipes.ts conversa com o Gemini
-  recipePrompt.ts    instruções e formato das receitas
-src/
-  components/        telas e peças da interface
-  context/           sessão da pessoa e estado do aplicativo
-  hooks/             busca de receitas, dados salvos e avisos
-  services/          gravação na conta e no aparelho, pedido ao servidor
-  utils/             regras de texto, quantidades, compras e variedade
-  data/catalog.ts    dias, estilos de receita e sugestões de ingredientes
-supabase/schema.sql  tabelas e regras de acesso
+```bash
+bun install
 ```
 
-## Chaves e custos
+```bash
+cp .env.example .env
+```
 
-- A chave do Gemini fica só no servidor. Ela nunca vai para o navegador.
-- O arquivo `.env` não é enviado para o GitHub. Se uma chave for publicada por
-  engano, revogue-a e crie outra: apagar o arquivo não basta, porque ela
-  continua no histórico.
-- Cada pedido de ideias consome a cota do Gemini. Por isso, só quem está logado
-  pode pedir, com limite de 20 pedidos por hora por pessoa. O limite fica na
-  memória do servidor e recomeça quando ele reinicia.
-- Os preços mudam. Antes de divulgar o aplicativo, confira a
-  [tabela do Gemini](https://ai.google.dev/gemini-api/docs/pricing) e defina um
-  limite de gastos na sua conta do Google.
+### 2. Preencha o `.env`
 
-## Limites conhecidos
+| Variável | O que colocar |
+| --- | --- |
+| `GEMINI_API_KEY` | A chave do Gemini |
+| `VITE_SUPABASE_URL` | O endereço do seu projeto no Supabase |
+| `VITE_SUPABASE_ANON_KEY` | A chave pública do Supabase (anon ou publishable). Nunca use a `service_role` |
 
-- As receitas são criadas por IA. Confira ingredientes, alergias e tempo de
-  cozimento antes de preparar.
-- Sem internet, as mudanças ficam só no aparelho e podem ser perdidas quando a
-  conta voltar a carregar.
-- Itens comprados e tirados da lista continuam ocultos só no aparelho em que
-  isso foi feito.
-- A tabela `ingredients` existe no banco, mas o aplicativo não a usa mais.
+### 3. Prepare o Supabase
+
+- **Tabelas:** execute o conteúdo de [`supabase/schema.sql`](supabase/schema.sql)
+  no SQL Editor. Ele também cria as regras que deixam cada pessoa ver só os
+  próprios dados.
+- **Endereço:** em Authentication, inclua `http://localhost:3000` nos endereços
+  permitidos. O link de recuperação de senha precisa disso.
+- **Google (opcional):** ative o provedor em Authentication. Sem ele, o login
+  por e-mail continua funcionando.
+
+### 4. Abra o aplicativo
+
+```bash
+npm run dev
+```
+
+Ele fica disponível em <http://localhost:3000>.
+
+## Publicar
+
+Gere a versão final e inicie o servidor. As variáveis `VITE_` entram na tela
+nesse momento, então gere de novo sempre que mudar uma delas.
+
+```bash
+npm run build
+```
+
+```bash
+NODE_ENV=production npm start
+```
+
+No PowerShell do Windows, o segundo comando é:
+
+```powershell
+$env:NODE_ENV="production"; npm start
+```
+
+Antes de divulgar:
+
+- **Inclua o endereço publicado** nos endereços permitidos do Supabase.
+- **Defina um limite de gastos** na sua conta do Google. Cada pedido de ideias
+  consome a cota do Gemini, e os
+  [preços](https://ai.google.dev/gemini-api/docs/pricing) mudam.
+- **Mantenha o `.env` fora do GitHub.** Se uma chave vazar, revogue-a e crie
+  outra. Apagar o arquivo não basta, porque ela continua no histórico.
+
+Só quem está logado pode pedir receitas, com limite de 20 pedidos por hora por
+pessoa. A contagem recomeça quando o servidor reinicia.
+
+## Para quem vai mexer no código
+
+A tela usa React, TypeScript, Vite e Tailwind CSS. O servidor, em Node.js com
+Express, guarda a chave do Gemini e confere o login antes de cada pedido.
+
+| Onde | O que tem |
+| --- | --- |
+| `server.ts` e `server/` | Pedidos de receita, limite de uso e instruções para a IA |
+| `src/components/` | Telas e peças da interface |
+| `src/hooks/` e `src/context/` | Estado do aplicativo e da sessão |
+| `src/services/` | Gravação na conta e no aparelho |
+| `src/utils/` | Regras da lista de compras, quantidades e variedade da semana |
+| `supabase/schema.sql` | Tabelas e regras de acesso |
+
+Antes de enviar uma mudança, confira os tipos e rode os testes:
+
+```bash
+npm run lint
+```
+
+```bash
+npm test
+```
+
+### Limites conhecidos
+
+- Mudanças feitas sem internet podem se perder quando a conta voltar a carregar.
+- Itens comprados e tirados da lista somem só no aparelho em que isso foi feito.
+- A tabela `ingredients` continua no banco, mas não é mais usada.
+
+---
+
+Projeto pessoal, iniciado no Google AI Studio.
