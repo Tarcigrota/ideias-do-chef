@@ -1,75 +1,37 @@
 export type RecipeCategory = 'pratica' | 'facil' | 'diferentona' | 'elaborada';
 
-export type RecipeDifficultyRaw = 'facil' | 'media' | 'dificil';
+export type RecipeDifficulty = 'facil' | 'media' | 'dificil';
 
-export interface IngredientDetail {
+export interface Ingredient {
   name: string;
   quantity: string;
 }
 
-export interface GeminiRecipeRaw {
-  id: string;
-  category: RecipeCategory;
-  name: string;
-  description: string;
-  difficulty: RecipeDifficultyRaw;
-  preparation_time_minutes: number;
-  servings: number;
-  available_ingredients: IngredientDetail[];
-  additional_ingredients: IngredientDetail[];
-  basic_pantry_ingredients: IngredientDetail[];
-  steps: string[];
-}
-
+/** Mesmos nomes de campo do Gemini e da tabela `recipes`, para não precisar converter. */
 export interface Recipe {
   id: string;
-  name: string;
-  title: string;
   category: RecipeCategory;
-  categoryName: string;
-  categoryEmoji: string;
-  categoryTagline: string;
+  name: string;
   description: string;
-  difficulty: string;
-  difficultyRaw: RecipeDifficultyRaw;
+  difficulty: RecipeDifficulty;
   preparation_time_minutes: number;
-  timeMinutes: number;
   servings: number;
-  available_ingredients: IngredientDetail[];
-  additional_ingredients: IngredientDetail[];
-  basic_pantry_ingredients: IngredientDetail[];
+  available_ingredients: Ingredient[];
+  additional_ingredients: Ingredient[];
+  basic_pantry_ingredients: Ingredient[];
   steps: string[];
-  instructions: string[];
-  ownedIngredients: string[];
-  extraIngredients: string[];
-  pantryIngredients: string[];
-  chefTips?: string;
-  imageAlt?: string;
 }
 
-export type DayOfWeek =
-  | 'segunda'
-  | 'terca'
-  | 'quarta'
-  | 'quinta'
-  | 'sexta'
-  | 'sabado'
-  | 'domingo';
+export type DayOfWeek = 'segunda' | 'terca' | 'quarta' | 'quinta' | 'sexta' | 'sabado' | 'domingo';
 
-export interface DayInfo {
-  id: DayOfWeek;
-  label: string;
-  shortLabel: string;
-}
+/** Id da receita escolhida para cada dia. */
+export type MealPlan = Record<DayOfWeek, string | null>;
 
-export interface ShoppingItem {
+export interface ManualItem {
   id: string;
   name: string;
-  amount: string;
-  isOwned: boolean;
+  quantity: string;
   checked: boolean;
-  category?: string;
-  recipeSource?: string;
 }
 
-export type ActiveTab = 'home' | 'results' | 'favorites' | 'mealplan' | 'shopping';
+export type Tab = 'home' | 'favorites' | 'mealplan' | 'shopping';
